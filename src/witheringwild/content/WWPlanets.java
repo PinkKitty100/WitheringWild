@@ -1,9 +1,12 @@
 package witheringwild.content;
 
-import mindustry.game.Team;
-import mindustry.type.Planet;
+import arc.graphics.*;
+
+import mindustry.game.*;
 import mindustry.graphics.g3d.*;
-import arc.graphics.Color;
+import mindustry.type.*;
+
+import witheringwild.maps.planet.*;
 
 
 

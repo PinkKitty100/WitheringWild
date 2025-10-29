@@ -1,4 +1,4 @@
-package witheringwild.content;
+package witheringwild.maps.planet;
 
 import arc.graphics.Color;
 import arc.math.Mathf;

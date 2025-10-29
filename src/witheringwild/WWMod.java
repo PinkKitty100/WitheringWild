@@ -1,6 +1,9 @@
 package witheringwild;
 
-import mindustry.mod.Mod;
+import static mindustry.Vars.*;
+
+import arc.*;
+import mindustry.mod.*;
 import witheringwild.content.*;
 
 public class WWMod extends Mod {
@@ -16,5 +19,16 @@ public class WWMod extends Mod {
         WWBlocks.load();
 
         WWTechTree.load();
+    }
+
+    
+
+    @Override
+    public void init() {
+        var ww = mods.locateMod("withering-wild").meta;
+        ww.displayName = Core.bundle.get("mod.withering-wild.name");
+        ww.author = Core.bundle.get("mod.withering-wild.author");
+        ww.description = Core.bundle.get("mod.withering-wild.description");
+        ww.subtitle = Core.bundle.get("mod.withering-wild.subtitle-" + (Math.floor(Math.random()*5)+1));
     }
 }

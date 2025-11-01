@@ -13,6 +13,7 @@ import mindustry.type.ItemStack;
 
 import static witheringwild.content.WWItems.*;
 import static witheringwild.content.WWBlocks.*;
+import static witheringwild.content.WWUnitTypes.*;
 import static witheringwild.content.WWSectorPresets.*;
 
 import static mindustry.Vars.*;
@@ -46,6 +47,9 @@ public class WWTechTree {
                     });
                 });
             });
+            
+            // Units
+            node(ladybug);
 
             // Sectors
             node(spawn);

@@ -1,11 +1,13 @@
 package witheringwild.content;
 
+import arc.struct.Seq;
 import mindustry.*;
 import mindustry.ai.*;
 import mindustry.ai.types.*;
 import mindustry.content.*;
 import mindustry.entities.abilities.*;
 import mindustry.entities.bullet.*;
+import mindustry.entities.part.*;
 import mindustry.entities.pattern.*;
 import mindustry.gen.*;
 import mindustry.graphics.*;
@@ -91,7 +93,7 @@ public class WWUnitTypes {
             drag = 0.11f;
             hitSize = 5f;
             rotateSpeed = 10f;
-            health = 70;
+            health = 200;
             armor = 4f;
             stepShake = 0f;
 
@@ -119,11 +121,68 @@ public class WWUnitTypes {
             targetAir = false;
             researchCostMultiplier = 0f;
 
+            parts.addAll(
+                new HaloPart() {{
+                    progress = PartProgress.warmup.compress(0.18f, 0.4f);
+                    triLengthTo = 3f;
+                }},
+                new HaloPart() {{
+                    progress = PartProgress.warmup.compress(0.36f, 0.6f);
+                    triLengthTo = 3f;
+                    haloRotation = 60f;
+                    mirror = true;
+                }},
+                new HaloPart() {{
+                    progress = PartProgress.warmup.compress(0.54f, 0.75f);
+                    triLengthTo = 3f;
+                    haloRotation = 120f;
+                    mirror = true;
+                }},
+                new HaloPart() {{
+                    progress = PartProgress.warmup.compress(0.72f, 0.9f);
+                    triLengthTo = 3f;
+                    haloRotation = 180f;
+                }}
+            );
+
+            Seq<DrawPart> newParts = new Seq<>();
+            parts.forEach(part -> {
+                HaloPart p = (HaloPart) part;
+                newParts.add(new HaloPart() {{
+                    progress = p.progress;
+                    shapes = p.shapes;
+                    haloRotation = p.haloRotation;
+                    mirror = p.mirror;
+                    triLengthTo = 1.5f;
+                    shapeRotation = 180f;
+                }});
+            });
+            parts.addAll(newParts);
+
+            parts.forEach(part -> {
+                HaloPart p = (HaloPart) part;
+                p.progress = p.progress.absin(5, 0.2f).add(-0.2f);
+                p.clampProgress = true;
+                p.tri = true;
+                p.shapes = 1;
+                p.sides = 3;
+                p.layer = Layer.effect;
+                p.radius = 0f;
+                p.radiusTo = 3f;
+                p.triLength = 0f;
+                p.haloRadius = 2f;
+                p.haloRadiusTo = 5f;
+                p.color = Pal.accent;
+                p.colorTo = Pal.heal;
+            });
+
             weapons.add(
                 new Weapon(){{
-                    shoot = new ShootPattern() {{
-                        firstShotDelay = 60f * 0.5f;
-                    }};
+                    shoot = new ShootPattern();
+
+                    shootWarmupSpeed = 1 / 150f;
+                    linearWarmup = true;
+                    minWarmup = 1;
 
                     reload = 60f;
                     shootCone = 180f;
@@ -138,12 +197,15 @@ public class WWUnitTypes {
 
                     bullet = new MultiBulletType(
                         new EmptyBulletType() {{
+                            damage = 8;
+                            splashDamage = 8;
+                            splashDamageRadius = 5f * Vars.tilesize;
                             instantDisappear = true;
                             hitSound = Sounds.explosion;
                             fragBullets = 6;
-                            fragBullet = new LaserBoltBulletType(1.5f, 4) {{
+                            fragBullet = new LaserBoltBulletType(1.5f, 8) {{
                                 healAmount = 10f;
-                                lifetime = 15f;
+                                lifetime = 30f;
                                 backColor = WWPal.grass.bulletBack;
                                 frontColor = WWPal.grass.bulletFront;
                             }};
@@ -154,10 +216,11 @@ public class WWUnitTypes {
                             fragVelocityMin = 1f;
                         }},
                         new EmptyBulletType() {{
+                            damage = 10;
                             instantDisappear = true;
                             hitSound = Sounds.explosion;
                             fragBullets = 12;
-                            fragBullet = new LaserBoltBulletType(2f, 4) {{
+                            fragBullet = new LaserBoltBulletType(2f, 8) {{
                                 healAmount = 5f;
                                 lifetime = 20f;
                                 backColor = WWPal.grass.bulletBack;
@@ -177,12 +240,15 @@ public class WWUnitTypes {
                 hidden = true;
                 hoverable = drawBody = drawSoftShadow = drawShields = drawCell = drawMinimap = false;
                 abilities.add(
-                    new EnergyFieldAbility(3f, 1f, 5f * Vars.tilesize) {{
+                    new EnergyFieldAbility(10f, 1f, 5f * Vars.tilesize) {{
                         healPercent = 5f;
+                        maxTargets = 80;
                     }},
                     new ShieldRegenFieldAbility(15, 50, 1f, 5f * Vars.tilesize) 
                 );
-            }}, 1,0));
+            }}, 1,0) {{
+                hidden = true;
+            }});
             
         }
         @Override

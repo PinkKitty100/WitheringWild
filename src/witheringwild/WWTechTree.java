@@ -47,6 +47,9 @@ public class WWTechTree {
                     });
                 });
             });
+
+            // Defense
+            node(chills);
             
             // Units
             node(ladybug);

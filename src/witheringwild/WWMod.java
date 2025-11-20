@@ -29,6 +29,6 @@ public class WWMod extends Mod {
         ww.displayName = Core.bundle.get("mod.withering-wild.name");
         ww.author = Core.bundle.get("mod.withering-wild.author");
         ww.description = Core.bundle.get("mod.withering-wild.description");
-        ww.subtitle = Core.bundle.get("mod.withering-wild.subtitle-" + (Math.floor(Math.random()*5)+1));
+        ww.subtitle = Core.bundle.get("mod.withering-wild.subtitle-" + (short)(Math.floor(Math.random()*5)+1));
     }
 }

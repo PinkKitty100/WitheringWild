@@ -1,16 +1,17 @@
 package witheringwild.content;
 
+import witheringwild.graphics.WWPal;
 import witheringwild.world.blocks.production.*;
 import witheringwild.world.draw.*;
 
 import mindustry.content.*;
 import mindustry.entities.bullet.*;
+import mindustry.entities.part.*;
 import mindustry.entities.pattern.*;
-import mindustry.graphics.*;
 import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.draw.*;
-import mindustry.world.blocks.environment.*;
+import mindustry.world.blocks.defense.turrets.*;
 import mindustry.world.blocks.production.*;
 import mindustry.world.blocks.storage.*;
 
@@ -52,6 +53,8 @@ public class WWBlocks {
 
     // turrets
 
+    chills
+
     // units
 
     // payloads
@@ -76,6 +79,7 @@ public class WWBlocks {
             hasItems = true;
             hasLiquids = hasPower = false;
             drawer = new DrawTree();
+            clipSize = 90f;
         }};
 
         grassCutter = new AttributeCrafter("grass-cutter") {{
@@ -116,9 +120,7 @@ public class WWBlocks {
             size = 2;
             range = 30;
 
-            condition = (b -> {
-                return b.block.name.endsWith("tree");
-            });
+            condition = (b -> b.block.name.endsWith("tree"));
         }};
 
         coreRoot = new CoreBlock("core-root") {{
@@ -132,6 +134,52 @@ public class WWBlocks {
             unitCapModifier = 5;
             
             unitType = WWUnitTypes.one;
+        }};
+
+        chills = new ItemTurret("chills") {{
+            requirements(Category.turret, with(Items.sand, 10));
+            
+            ammo(
+                Items.sand, new BasicBulletType(5f, 2) {{
+                    width = 2f;
+                    height = 2f;
+                    ammoMultiplier = 3;
+                    lifetime = 5.5f;
+
+                    knockback = 1;
+
+                    hitEffect = Fx.hitSquaresColor;
+                    despawnEffect = Fx.despawn;
+                    hitColor = backColor = WWPal.sand.bulletBack;
+                    frontColor = WWPal.sand.bulletFront;
+                }}
+            );
+
+            shoot = new ShootSpread(10, 9f);
+
+            reload = 30f;
+            range = 30;
+            shootCone = 40f;
+            health = 250;
+            inaccuracy = 6.5f;
+
+            drawer = new DrawTurret() {{
+                parts.addAll(
+                    new RegionPart("-mid"),
+                    new RegionPart("-blade") {{
+                        progress = PartProgress.warmup;
+                        rotation = 45f;
+                        moveRot = -45f;
+                        moveX = 0f;
+                        moveY = 2.5f;
+                        mirror = true;
+                    }}
+                );
+            }};
+            shootEffect = Fx.shootSmokeSquareBig;
+
+            coolant = consumeCoolant(0.3f);
+            researchCostMultiplier = 0.1f;
         }};
     }
 }

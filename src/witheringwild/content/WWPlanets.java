@@ -20,12 +20,12 @@ public class WWPlanets {
             meshLoader = () -> new SunMesh(
                 this, 4,
                 4, 0.3, 1.7, 1.2, 1, 1.1f,
-                Color.valueOf("dac296"),
-                Color.valueOf("faf6f0"),
-                Color.valueOf("caa869"),
-                Color.valueOf("fff7cc"),
-                Color.valueOf("ffef99"),
-                Color.valueOf("ffeb7f")
+                Color.valueOf("bac296"),
+                Color.valueOf("f5f6f0"),
+                Color.valueOf("cab869"),
+                Color.valueOf("f0f7c6"),
+                Color.valueOf("fefe99"),
+                Color.valueOf("eeff7f")
             );
             cloudMeshLoader = () -> new MultiMesh(
                 new HexSkyMesh(this, "CloudLumen1".hashCode(), 0.13f, 0.15f, 6, Color.valueOf("51432a").a(0.25f), 2, 0.25f, 2f, 0.51f),

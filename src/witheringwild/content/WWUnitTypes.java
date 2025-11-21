@@ -20,10 +20,10 @@ public class WWUnitTypes {
             one,
 
         // ground
-            ladybug        
+            snake,
 
         // support
-
+            ladybug
 
         // naval
 
@@ -82,6 +82,34 @@ public class WWUnitTypes {
                 }}
             );
             constructor = UnitEntity::create;
+        }};
+
+        snake = new UnitType("snake"){{
+            health = 500;
+            armor = 2;
+            hitSize = 9f;
+            omniMovement = false;
+            rotateSpeed = 2.5f;
+            drownTimeMultiplier = 0.3f;
+            segments = 3;
+            drawBody = false;
+            crushDamage = 0.5f;
+            aiController = HugAI::new;
+            constructor = CrawlUnit::create;
+            targetAir = false;
+
+            weapons.add(
+                new Weapon("snake-weapon") {{
+                    reload = 60f;
+                    mirror = false;
+                    bullet = new BasicBulletType();
+                }}
+            );
+
+            segmentScl = 3f;
+            segmentPhase = 5f;
+            segmentMag = 0.5f;
+            speed = 1.2f;
         }};
 
         ladybug = new UnitType("ladybug") {{
@@ -252,16 +280,15 @@ public class WWUnitTypes {
             
         }
         @Override
-            public void init() {
-                // yeah, it looks that all this stuff is required just because of default settings...
-                super.init();
-                allowLegStep = false;
-                flowfieldPathType = Pathfinder.costGround;
-                pathCost = ControlPathfinder.costGround;
-                pathCostId = ControlPathfinder.costTypes.indexOf(pathCost);
-                if(pathCostId == -1) pathCostId = 0;
-                sample = constructor.get();
-            }
-        };
+        public void init() {
+            // yeah, it looks that all this stuff is required just because of default settings...
+            super.init();
+            allowLegStep = false;
+            flowfieldPathType = Pathfinder.costGround;
+            pathCost = ControlPathfinder.costGround;
+            pathCostId = ControlPathfinder.costTypes.indexOf(pathCost);
+            if(pathCostId == -1) pathCostId = 0;
+            sample = constructor.get();
+        }};
     }
 }
